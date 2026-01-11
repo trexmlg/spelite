@@ -1,0 +1,133 @@
+:root {
+    --gold: #ffcc00;
+    --crimson: #ff3333;
+    --void: #050505;
+    --accent: #00ffcc;
+}
+
+body {
+    background: var(--void);
+    color: #eee;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at center, #111 0%, #050505 100%);
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-size: clamp(3rem, 10vw, 5rem);
+    text-align: center;
+    background: linear-gradient(to right, var(--gold), #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 20px 0;
+    letter-spacing: -2px;
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    text-align: center;
+}
+
+input {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 15px 20px;
+    color: white;
+    font-size: 1rem;
+    width: 280px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(255,204,0,0.1);
+}
+
+.btn-action {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px var(--gold);
+}
+
+.grid {
+    display: grid;
+    gap: 15px;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.card {
+    width: 85px;
+    height: 110px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    color: transparent;
+    transition: 0.4s;
+}
+
+.card.flipped {
+    background: #fff;
+    color: #000;
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    animation: matchClear 0.5s forwards;
+}
+
+@keyframes matchClear {
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.logout-btn {
+    color: var(--crimson);
+    text-decoration: none;
+    border: 1px solid var(--crimson);
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+}
+
+.logout-btn:hover {
+    background: var(--crimson);
+    color: white;
+}
