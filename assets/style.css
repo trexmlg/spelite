@@ -20,7 +20,7 @@ body {
 .container {
     width: 100%;
     max-width: 1100px;
-    padding: 40px;
+    padding: 20px;
     box-sizing: border-box;
 }
 
@@ -37,11 +37,11 @@ h1 {
 
 .glass-panel {
     background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 25px;
-    padding: 40px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     text-align: center;
 }
 
@@ -49,11 +49,12 @@ input {
     background: rgba(0,0,0,0.6);
     border: 1px solid #333;
     border-radius: 12px;
-    padding: 15px 20px;
+    padding: 12px 14px;
     color: white;
     font-size: 1rem;
-    width: 280px;
-    margin-bottom: 15px;
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 12px;
     outline: none;
 }
 
@@ -66,12 +67,12 @@ input:focus {
     background: var(--gold);
     color: #000;
     border: none;
-    padding: 15px 40px;
+    padding: 10px 18px;
     border-radius: 12px;
-    font-weight: 900;
+    font-weight: 800;
     text-transform: uppercase;
     cursor: pointer;
-    transition: 0.3s;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-action:hover {
@@ -79,16 +80,42 @@ input:focus {
     box-shadow: 0 10px 30px var(--gold);
 }
 
-.grid {
+.main-grid {
     display: grid;
-    gap: 15px;
+    grid-template-columns: 1fr 320px;
+    gap: 24px;
+    align-items: start;
+    margin: 24px 0;
+}
+
+.grid {
+    /* min card width and gap are adjustable via CSS variables from JS */
+    --card-min: 72px;
+    --card-gap: 12px;
+    display: grid;
+    gap: var(--card-gap);
     justify-content: center;
-    margin: 40px 0;
+    margin: 0;
+    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+    transition: gap .32s ease, grid-template-columns .35s ease;
 }
 
 .card {
-    width: 85px;
-    height: 110px;
+    transition: transform .28s ease, box-shadow .28s ease, font-size .28s ease;
+}
+
+.emoji-badge {
+    font-size: clamp(1.3rem, calc(var(--card-min) * 0.08), 2rem);
+    width: calc(var(--card-min) * 0.56);
+    height: calc(var(--card-min) * 0.56);
+    max-width: 72px;
+    max-height: 72px;
+}
+
+.card {
+    width: 100%;
+    aspect-ratio: 3 / 4;
     background: #111;
     border: 1px solid #222;
     border-radius: 12px;
@@ -96,16 +123,11 @@ input:focus {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 2.5rem;
+    font-size: clamp(1rem, calc(var(--card-min) * 0.08), 2.2rem);
     color: transparent;
-    transition: 0.4s;
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
-.card.flipped {
-    background: #fff;
-    color: #000;
-    transform: rotateY(180deg);
-}
 
 .card.matched {
     animation: matchClear 0.5s forwards;
@@ -116,6 +138,84 @@ input:focus {
         transform: scale(0);
         opacity: 0;
     }
+}
+
+
+
+
+/* 3D flip improved (keeps back from looking like a full white tile) */
+.card {
+    perspective: 900px;
+}
+
+.card .inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(.2,.8,.2,1);
+}
+
+.card .front, .card .back {
+    position: absolute;
+    inset: 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.card .front {
+    background: linear-gradient(180deg, #0f0f0f 0%, #111 100%);
+    border: 1px solid rgba(255,255,255,0.02);
+}
+
+.card .back {
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #fafafa 0%, #f0f0f0 100%);
+    color: #000;
+}
+
+.emoji-badge {
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    width: min(56%, 58px);
+    height: min(56%, 58px);
+    display:flex; align-items:center; justify-content:center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+.card.flipped .inner {
+    transform: rotateY(180deg);
+}
+
+.card.matched .inner {
+    transform: rotateY(180deg) scale(0.95);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+}
+
+/* stat and user box styling */
+.stat-box {
+    display:inline-block;
+    padding:8px 12px;
+    border-radius:12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.04);
+    font-weight:700;
+}
+
+.user-box {
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+    padding:8px 12px;
+    border-radius:12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
 }
 
 .logout-btn {
@@ -130,4 +230,33 @@ input:focus {
 .logout-btn:hover {
     background: var(--crimson);
     color: white;
+}
+
+.leaderboard {
+    background: rgba(255,255,255,0.02);
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+.leaderboard h2 { margin-top: 0; font-size: 1.2rem }
+
+.timer-display { font-size: 1.4rem; font-weight: 800; text-align: center; margin-bottom: 12px; }
+.lb-moves { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace; }
+
+.lb-tabs { display:flex; gap:8px; margin-bottom:12px; }
+.lb-tabs .lb-btn { padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit; cursor:pointer }
+.lb-tabs .lb-btn.active { background:var(--gold); color:#000; font-weight:800 }
+
+.lb-list { display:none; }
+.lb-list.active { display:block }
+
+.lb-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed rgba(255,255,255,0.03); }
+
+.lb-row.highlight { background: linear-gradient(90deg, rgba(255,204,0,0.15), rgba(255,255,255,0)); border-radius:8px; padding:6px 8px; }
+
+@media (max-width: 900px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .container { padding: 16px; }
+    .glass-panel { padding: 16px; }
 }
